@@ -12,7 +12,49 @@
 ---
 
 ### How To Run
-use python app.py to the run the Project 
+**1. Download the project**
+On the GitHub page click the green **Code** button → **Download ZIP**, then unzip it.
+Open the unzipped folder (the one that contains `app.py`).
+
+**2. Open a terminal inside that folder**
+* **Windows:** click the folder's address bar, type `cmd`, press Enter.
+* **Mac:** right-click the folder → **New Terminal at Folder**.
+* **Linux:** right-click inside the folder → **Open in Terminal**.
+
+**3. Create a virtual environment (one time only)**
+
+Windows:
+```
+python -m venv venv
+venv\Scripts\activate
+```
+Mac / Linux:
+```
+python3 -m venv venv
+source venv/bin/activate
+```
+You will see `(venv)` at the start of the terminal line when it is active.
+
+**4. Install the requirements (one time only)**
+```
+pip install -r requirements.txt
+```
+
+**5. Launch the app**
+```
+python app.py
+```
+(On Mac / Linux use `python3 app.py` if `python` is not found.)
+
+**6. Open the UI**
+After a few seconds the terminal prints a line like:
+```
+Running on local URL:  http://127.0.0.1:7860
+```
+Copy that address into your browser (or Ctrl/Cmd + click it). The auto_Ml interface appears.
+
+**To stop the app:** go back to the terminal and press `Ctrl + C`.
+**Next time:** repeat only step 3, the activate line from step 4, and step 6.
 
 ## 🌟 Key Features
 
@@ -24,7 +66,7 @@ use python app.py to the run the Project
 
 ### 2. 🔍 Built-in EDA
 * **Correlation heatmap** — one click over all numeric columns
-* **Distribution histograms** — first 6 numeric columns, KDE overlaid
+* **Distribution histograms** — first 9 numeric columns, KDE overlaid
 
 ### 3. ⚙️ Leakage-Proof Preprocessing Pipeline
 Fit **on the training set only**, then applied to val/test:
@@ -72,6 +114,7 @@ Each `.pkl` in `models/` contains:
     "metrics_test":    {...},
     "cv_mean":         0.92,
 }
+```
 
 7. 🧪 Experiment Tracking (MLflow File Store)
     - every run becomes a folder under experiments/
