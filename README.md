@@ -120,19 +120,29 @@ Each `.pkl` in `models/` contains:
     - every run becomes a folder under experiments/
     - Params, metrics, model, preprocessor all logged per run
 
-📂 Project Structure & File Description
-
+## Project Structure & File Description
+```
 auto_ml/
-├── app.py                      # 🖥️  Gradio UI (thin wrapper, no ML logic)
-├── config.py                   # ⚙️  Paths, seeds, search spaces, tuning flags
-├── data_utils.py               # 🧹  CSV loading, X/y prep, task detection, splitting
-├── preprocessing.py            # 🧹  custom OutlierHandler + 
-├── model_moka.py               # 🧠  Model zoo — estimators + per-task search spaces
-├── model_utils.py              # 🤖  Metrics, training, tuning,evaluation,MLflow saving
-├── pipeline_orchestrator.py    # 🔗  End-to-end pipeline
-├── requirements.txt            # 📦  Python dependencies
-├── README.md                   # 📖  This file for Documentation
-├── auto_Ml_Demo.ipynb          # 📓  Notebook demo (no UI)
-│
-├── models/                     # (auto-created)  .pkl bundle per trained model
-└── experiments/                # (auto-created)  MLflow file store, one folder per run
+
+├── app.py                        #   Gradio UI (thin wrapper, no ML logic).
+
+├── config.py                     #   Paths, seeds, search spaces, tuning flags.
+
+├── data_utils.py                 #   CSV loading, X/y prep, task detection, splitting.
+
+├── preprocessing.py              #   custom OutlierHandler.
+
+├── model_moka.py                 #   Model zoo — estimators + per-task search spaces.
+
+├── model_utils.py                #   Metrics, training, tuning,evaluation,MLflow saving.
+
+├── pipeline_orchestrator.py      #   End-to-end pipeline.
+
+├── requirements.txt              #   Python dependencies.
+
+├── README.md                     #   This file for Documentation.
+
+├── models/                       # (auto-created)  .pkl bundle per trained model.
+
+└── experiments/                  # (auto-created)  MLflow file store, one folder per run.
+```
